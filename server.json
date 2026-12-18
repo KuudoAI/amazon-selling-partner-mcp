@@ -2,14 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.KuudoAI/amazon-selling-partner-mcp",
   "title": "Amazon Seller Central MCP server (Amazon Selling Partner MCP)",
-  "description": "MCP server for the Amazon Selling Partner API: orders, listings, pricing, FBA, and reimbursements.",
+  "description": "Amazon Seller Central MCP for listings, images, orders, pricing, FBA inventory and reimbursements.",
   "websiteUrl": "https://www.kuudo.com/features/amazon-selling-partner-mcp/",
   "repository": {
     "url": "https://github.com/KuudoAI/amazon-selling-partner-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sp.kuudo.com/mcp"
+    },
     {
       "type": "streamable-http",
       "url": "https://{SELLING_PARTNER_HOST}/mcp",
