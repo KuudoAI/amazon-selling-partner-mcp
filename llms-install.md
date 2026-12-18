@@ -1,10 +1,20 @@
 # Amazon Selling Partner MCP install notes for AI agents
 
-Amazon Selling Partner MCP runs in the operator's own Kuudo deployment. This repository is a registry facade: metadata plus a catalog-only stub. Do not run this repository as the production server; it lists tools and refuses calls.
+This repository lists the Amazon Selling Partner MCP tools for inspection. The local stub refuses calls. Use a live connection to execute operations.
 
-## Preferred setup: the operator's deployment
+## Connect
 
-Ask the operator for the deployment hostname and a Kuudo API key, then configure:
+### Managed MCP
+
+Add `https://sp.kuudo.com/mcp` as a remote HTTP server in your AI client. Approve Kuudo sign-in in the browser and choose the intended organization.
+Seller Central and Vendor Central share this URL. Authorize the intended Seller Central account separately and verify the account and marketplace with a read-only request.
+
+[Connection steps](https://www.kuudo.com/docs/managed-mcp/selling-partner/) · [Choose a workflow](https://www.kuudo.com/agents.md)
+
+
+### Private Cloud
+
+Use the deployment hostname and credentials from the operator's secure client settings.
 
 ```json
 {
@@ -28,4 +38,4 @@ npm ci
 node src/index.mjs
 ```
 
-`tools/list` returns 303 catalog entries. Every `tools/call` returns `isError: true` with setup guidance.
+`tools/list` returns 341 catalog entries. Every `tools/call` returns `isError: true` with setup guidance.

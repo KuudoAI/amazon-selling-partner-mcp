@@ -29,7 +29,10 @@ const CONNECT_PROMPT = "connect";
 
 const guidance = (subject) => [
   `${subject} runs in your Kuudo deployment, not in this repository.`,
-  `Connect your client to your deployment at ${catalog.connectUrl} with your Kuudo API key.`,
+  ...(catalog.managedEndpoint ? [
+    `For Managed MCP, connect to ${catalog.managedEndpoint} with browser OAuth. See ${catalog.managedSetup}.`,
+  ] : []),
+  `For Private Cloud, use your deployment at ${catalog.connectUrl} with your Kuudo API key.`,
   `Setup and the full tool surface: ${catalog.featureUrl}`,
 ].join(" ");
 
